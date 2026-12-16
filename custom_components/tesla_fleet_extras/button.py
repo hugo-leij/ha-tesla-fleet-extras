@@ -25,6 +25,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import FLEET_DOMAIN
+from .device import link_to_car
 from .migration import adopt_entity
 from .switch import PowerModeVehicle
 
@@ -45,7 +46,7 @@ def _varint(value: int) -> bytes:
 
 
 def _action(start: bool) -> Any:
-    """Action with manual preconditioning.
+    """Build the action that starts or stops manual preconditioning.
 
     If the installed tesla-protocol does not know the message yet (before
     6.3.2), the field is set as raw bytes; protobuf sends unknown fields along.
@@ -103,7 +104,9 @@ async def async_setup_entry(
             for description in DESCRIPTIONS:
                 adopt_entity(hass, "button", vehicle.vin, description.key)
                 entities.append(
-                    PreconditionButton(shared, description, vehicle.device)
+                    PreconditionButton(
+                        shared, description, vehicle.device, fleet_entry.entry_id
+                    )
                 )
     async_add_entities(entities)
 
@@ -119,13 +122,14 @@ class PreconditionButton(ButtonEntity):
         shared: PowerModeVehicle,
         description: PreconditionDescription,
         device: DeviceInfo,
+        fleet_entry_id: str,
     ) -> None:
+        """Create the entity on the car's Tesla Fleet device."""
         self.shared = shared
         self.entity_description = description
         self._attr_unique_id = f"{shared.vin}-{description.key}"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(FLEET_DOMAIN, shared.vin)}, name=device.name
-        )
+        # On the car's device of Tesla Fleet, not a device of our own.
+        link_to_car(self, shared.hass, fleet_entry_id, shared.vin, device)
 
     async def async_press(self) -> None:
         """Send the signed command (wakes the car if needed)."""
