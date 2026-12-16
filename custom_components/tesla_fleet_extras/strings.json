@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Adds low power mode, keep accessory power and manual battery preconditioning to the cars of the Tesla Fleet integration."
+      }
+    },
+    "abort": {
+      "no_fleet": "Set up the Tesla Fleet integration first.",
+      "fleet_replaced": "Tesla Fleet is replaced by a custom integration (for example jeffborg/tesla-fleet-extra). Remove it so the built-in Tesla Fleet integration is used, then try again.",
+      "single_instance_allowed": "[%key:common::config_flow::abort::single_instance_allowed%]"
+    }
+  },
+  "entity": {
+    "switch": {
+      "low_power_mode": {
+        "name": "Low power mode"
+      },
+      "keep_accessory_power_on": {
+        "name": "Keep accessory power on"
+      }
+    },
+    "button": {
+      "battery_precondition_start": {
+        "name": "Precondition battery"
+      },
+      "battery_precondition_stop": {
+        "name": "Stop battery preconditioning"
+      }
+    }
+  }
+}

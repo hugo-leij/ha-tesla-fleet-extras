@@ -1,0 +1,14 @@
+{
+  "domain": "tesla_fleet_extras",
+  "name": "Tesla Fleet extras",
+  "codeowners": ["@hugo-leij"],
+  "config_flow": true,
+  "dependencies": ["tesla_fleet"],
+  "documentation": "https://github.com/hugo-leij/ha-tesla-fleet-extras",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/hugo-leij/ha-tesla-fleet-extras/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
