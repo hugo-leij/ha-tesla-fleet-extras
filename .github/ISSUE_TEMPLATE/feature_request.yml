@@ -1,0 +1,24 @@
+name: Request a feature
+description: An extra Tesla control or a change you would like to see.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the [existing issues](https://github.com/hugo-leij/ha-tesla-fleet-extras/issues) first. Note that this integration only adds what the built-in Tesla Fleet integration does not have; features for Tesla Fleet itself belong in [Home Assistant core](https://github.com/home-assistant/core/issues).
+
+  - type: textarea
+    id: request
+    attributes:
+      label: What would you like?
+      description: What should the integration do, and what would you use it for?
+    validations:
+      required: true
+
+  - type: textarea
+    id: tesla
+    attributes:
+      label: Where does Tesla offer this?
+      description: In the Tesla app, on the car's screen, or as a Fleet API command? A link to the command helps a lot.
+    validations:
+      required: false

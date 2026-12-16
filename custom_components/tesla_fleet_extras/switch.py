@@ -31,6 +31,7 @@ from .const import (
     READ_MAX_AGE,
     WAKE_TIMEOUT,
 )
+from .device import link_to_car
 from .migration import adopt_entity
 from .power_mode import (
     KEEP_ACCESSORY_POWER_KEY,
@@ -64,7 +65,7 @@ DESCRIPTIONS = (
 
 
 def _fleet_vehicle(hass: HomeAssistant, vin: str) -> Any | None:
-    """The current vehicle object of the core integration (changes on a reload)."""
+    """Return the current vehicle object of the core integration (changes on a reload)."""
     for entry in hass.config_entries.async_entries(FLEET_DOMAIN):
         if entry.state is not ConfigEntryState.LOADED:
             continue
@@ -78,6 +79,7 @@ class PowerModeVehicle:
     """Shared per car: signed API, reading and the current state."""
 
     def __init__(self, hass: HomeAssistant, vin: str) -> None:
+        """Start without a reading."""
         self.hass = hass
         self.vin = vin
         self.tracker = PowerModeTracker()
@@ -194,7 +196,7 @@ async def async_setup_entry(
             shared = PowerModeVehicle(hass, vehicle.vin)
             for description in DESCRIPTIONS:
                 adopt_entity(hass, "switch", vehicle.vin, description.key)
-                entities.append(PowerModeSwitch(shared, description, vehicle.device))
+                entities.append(PowerModeSwitch(shared, description, vehicle.device, fleet_entry.entry_id))
             entry.async_on_unload(
                 async_track_time_interval(hass, shared.maybe_read, CHECK_INTERVAL)
             )
@@ -216,15 +218,14 @@ class PowerModeSwitch(RestoreEntity, SwitchEntity):
         shared: PowerModeVehicle,
         description: PowerModeDescription,
         device: DeviceInfo,
+        fleet_entry_id: str,
     ) -> None:
+        """Create the entity on the car's Tesla Fleet device."""
         self.shared = shared
         self.entity_description = description
         self._attr_unique_id = f"{shared.vin}-{description.key}"
-        # Same device as Tesla Fleet. With only identifiers, HA would use the
-        # title of this config entry as the device name.
-        self._attr_device_info = DeviceInfo(
-            identifiers={(FLEET_DOMAIN, shared.vin)}, name=device.name
-        )
+        # On the car's device of Tesla Fleet, not a device of our own.
+        link_to_car(self, shared.hass, fleet_entry_id, shared.vin, device)
 
     async def async_added_to_hass(self) -> None:
         """Restore the last state and listen for new readings."""
