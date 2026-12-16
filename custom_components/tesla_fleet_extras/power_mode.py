@@ -110,6 +110,7 @@ class PowerModeTracker:
     """
 
     def __init__(self) -> None:
+        """Start without a known state."""
         self._values: dict[str, bool] = {}
         self._timestamp: int = 0
         # A capture must reach this timestamp (ms epoch, the time a command was

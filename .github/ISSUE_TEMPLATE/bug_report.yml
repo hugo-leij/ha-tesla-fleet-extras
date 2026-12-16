@@ -1,0 +1,66 @@
+name: Report a bug
+description: Something in Tesla Fleet extras doesn't work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search the [existing issues](https://github.com/hugo-leij/ha-tesla-fleet-extras/issues) first, to see if it has already been reported.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What did you expect, and what happened instead?
+      placeholder: When I turn on [...], the car [...] instead of [...].
+    validations:
+      required: true
+
+  - type: dropdown
+    id: entity
+    attributes:
+      label: Which entity?
+      multiple: true
+      options:
+        - Low power mode
+        - Keep accessory power on
+        - Precondition battery / Stop battery preconditioning
+        - Setup or something else
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version of Tesla Fleet extras
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.0"
+    validations:
+      required: true
+
+  - type: input
+    id: car
+    attributes:
+      label: Car model and software version
+      description: Shown in the Tesla app or on the car's screen. Never post your VIN.
+      placeholder: "Model 3 (2024), 2026.44.3"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: |
+        Lines from Settings → System → Logs that mention `tesla_fleet_extras` or `tesla_fleet`.
+        Remove your VIN, tokens and location before posting.
+      render: text
+    validations:
+      required: false

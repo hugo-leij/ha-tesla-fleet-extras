@@ -1,2 +1,15 @@
+# Python
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded by tools/make_images.py
+tools/.Barlow-SemiBold.ttf
+
+# macOS
+.DS_Store
+
+# Synology NAS metadata
+@eaDir/

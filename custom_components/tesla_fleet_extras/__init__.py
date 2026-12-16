@@ -13,6 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 
 from .const import FLEET_DOMAIN
+from .device import remove_empty_devices
 from .migration import async_finish_legacy_removal, async_remove_legacy_entry
 
 PLATFORMS = [Platform.BUTTON, Platform.SWITCH]
@@ -30,6 +31,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await async_remove_legacy_entry(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await async_finish_legacy_removal(hass)
+    remove_empty_devices(hass, entry)
     return True
 
 
