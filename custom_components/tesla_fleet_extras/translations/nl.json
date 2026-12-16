@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Voegt low power mode, keep accessory power en handmatig voorverwarmen van de batterij toe aan de auto's van de Tesla Fleet-integratie."
+      }
+    },
+    "abort": {
+      "no_fleet": "Stel eerst de Tesla Fleet-integratie in.",
+      "fleet_replaced": "Tesla Fleet is vervangen door een eigen integratie (bijvoorbeeld jeffborg/tesla-fleet-extra). Verwijder die zodat de ingebouwde Tesla Fleet-integratie wordt gebruikt en probeer het opnieuw.",
+      "single_instance_allowed": "Is al ingesteld. Er kan maar één configuratie zijn."
+    }
+  },
+  "entity": {
+    "switch": {
+      "low_power_mode": {
+        "name": "Low power mode"
+      },
+      "keep_accessory_power_on": {
+        "name": "Keep accessory power on"
+      }
+    },
+    "button": {
+      "battery_precondition_start": {
+        "name": "Batterij voorverwarmen"
+      },
+      "battery_precondition_stop": {
+        "name": "Batterij voorverwarmen stoppen"
+      }
+    }
+  }
+}

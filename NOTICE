@@ -1,0 +1,18 @@
+Tesla Fleet extras
+Copyright 2026 Hugo Leij
+
+This product includes software developed by jeffborg as part of
+tesla-fleet-extra (https://github.com/jeffborg/tesla-fleet-extra),
+licensed under the Apache License, Version 2.0:
+
+  custom_components/tesla_fleet_extras/power_mode.py
+    Decoding of the low power mode and keep accessory power state from the
+    vehicle_data_combo protobuf snapshot. Decoding logic unchanged; module
+    docstring updated.
+
+The signed-command approach and the switch behaviour are based on the same
+project. Tesla Fleet extras runs as a separate integration next to the
+built-in Home Assistant Tesla Fleet integration instead of replacing it.
+
+"Tesla" is a trademark of Tesla, Inc. This project is not affiliated with,
+endorsed by or sponsored by Tesla, Inc.
