@@ -32,6 +32,6 @@ jobs:
           zip tesla_fleet_extras.zip -r ./
 
       - name: "Upload the ZIP file to the release"
-        uses: "softprops/action-gh-release@v3.0.4"
+        uses: "softprops/action-gh-release@v3.0.5"
         with:
           files: ${{ github.workspace }}/custom_components/tesla_fleet_extras/tesla_fleet_extras.zip
